@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vernon Jhon A. Quilang | Enterprise Cloud & SecOps Engineer</title>
+    <style>
+        :root {
+            --bg-main: #0b132b;
+            --bg-card: #1c2541;
+            --primary: #48cae4;
+            --primary-hover: #00b4d8;
+            --text-main: #f8f9fa;
+            --text-muted: #a0aec0;
+            --border-color: #3a506b;
+            --accent-green: #38b000;
+            --accent-glow: rgba(72, 202, 228, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+            padding-top: 70px; /* Space for fixed navbar */
+        }
+
+        /* Ambient glows */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Fixed Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 19, 43, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .btn-nav-cta {
+            background-color: var(--primary);
+            color: var(--bg-main) !important;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 700 !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .btn-nav-cta:hover {
+            background-color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* Portfolio Views/Pages System */
+        .portfolio-page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .portfolio-page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Headings */
+        h2 {
+            font-size: 1.75rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color) 0%, rgba(0,0,0,0) 100%);
+            margin-left: 20px;
+        }
+
+        /* --- PAGE: HOME (INTRO) --- */
+        .hero-section {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(56, 176, 0, 0.15);
+            color: #70e000;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border: 1px solid rgba(56, 176, 0, 0.3);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 176, 0, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(56, 176, 0, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(56, 176, 0, 0); }
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff 40%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media(min-width: 768px) {
+            .intro-grid { grid-template-columns: 2fr 1fr; }
+        }
+
+        .intro-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.03);
+            text-align: left;
+        }
+
+        .quick-matrix h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .matrix-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+        }
+
+        .matrix-label { font-weight: 600; color: var(--primary); }
+        .matrix-value { color: var(--text-main); }
+
+        /* --- PAGE: RESUME --- */
+        .resume-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary);
+            color: var(--bg-main);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(72, 202, 228, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(72, 202, 228, 0.4);
+            background-color: #ffffff;
+        }
+
+        .resume-wrapper {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.03);
+        } section { margin-bottom: 35px; } h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.5px;} .resume-item { margin-bottom: 25px; } .resume-item-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 5px; color: #fff; font-size: 1.1rem; } .resume-item-company { color: var(--primary); font-weight: 600; font-style: italic; margin-bottom: 8px; }
+        
+        .resume-ul { padding-left: 20px; }
+        .resume-li { margin-bottom: 6px; color: var(--text-muted); text-align: justify; font-size: 0.95rem; }
+        .resume-li strong { color: var(--text-main); }
+
+        /* Skills Pill Layout within Resume */
+        .skills-container-resume {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .skills-row-resume {
+            background-color: rgba(255,255,255,0.01);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .skills-label-resume {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .pills-wrapper-resume {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .skill-pill-resume {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* --- PAGE: EXPERIENCE SHOWCASE & PROJECTS --- */
+        .project-large-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media(min-width: 768px) {
+            .project-large-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .project-detailed-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .project-detailed-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .project-banner-placeholder {
+            height: 150px;
+            background: linear-gradient(135deg, #1c2541 0%, #3a506b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+            letter-spacing: 0.5px;
+        }
+
+        .project-banner-placeholder.lab-node { border-bottom: 1px solid var(--primary); }
+        .project-banner-placeholder.secops-node { border-bottom: 1px solid #70e000; }
+        .project-banner-placeholder.diagram-node { border-bottom: 1px solid #ffb703; }
+
+        .project-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-body h3 { color: #fff; margin-bottom: 10px; font-size: 1.25rem; }
+        .project-body p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; text-align: justify;}
+
+        .tech-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            background-color: rgba(255,255,255,0.05);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--primary);
+            color: var(--bg-main);
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-action:hover {
+            background-color: #ffffff;
+        }
+
+        /* --- PAGE: CERTIFICATIONS --- */
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .badge-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .badge-card:hover {
+            border-color: var(--primary);
+            background-color: rgba(72, 202, 228, 0.02);
+        }
+
+        .badge-img-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px auto;
+            background-color: rgba(255,255,255,0.02);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .badge-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .badge-card h3 {
+            font-size: 1.05rem;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .badge-issuer {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Multi-Page Navbar Navigation System -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="switchPage('home')">VERNON<span>.DEV</span></a>
+            <ul class="nav-links">
+                <li><a href="#" id="nav-home" class="active" onclick="switchPage('home')">Home</a></li>
+                <li><a href="#" id="nav-resume" onclick="switchPage('resume')">Resume</a></li>
+                <li><a href="#" id="nav-projects" onclick="switchPage('projects')">Experience &amp; Project</a></li>
+                <li><a href="#" id="nav-certs" onclick="switchPage('certs')">Credentials</a></li>
+                <li><a href="#" id="nav-download" class="btn-nav-cta" onclick="switchPage('resume')">Get Resume</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ================= PAGE 1: HOME / INTRODUCTION ================= -->
+        <div id="page-home" class="portfolio-page active-page">
+            <div class="hero-section">
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    SecOps &amp; Cloud Architecture Active Node Live
+                </div>
+                <h1>Vernon Jhon A. Quilang</h1>
+                <div class="hero-tagline">Enterprise Infrastructure Engineer &amp; SOC Analyst</div>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/quilang-va-as2415359" target="_blank" class="btn-link">LinkedIn Network</a>
+                    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="btn-link">GitHub Ecosystem</a>
+                    <a href="https://quilangva.my.canva.site" target="_blank" class="btn-link">Canva Hub</a>
+                </div>
+            </div>
+
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h2>Core Profile</h2>
+                    <p style="text-align: justify; font-size: 1.1rem; color: var(--text-muted); margin-top: 10px;">
+                        I am an information technology professional specializing in architecting secure, scalable <strong>Infrastructure as a Service (IaaS)</strong> frameworks and steering automated Security Operations Center (SOC) environments. Operating as a regular engineer within corporate managed infrastructure ecosystems, I build highly precise technical blueprints, configure secure edge firewall rules, and hunt anomalies across multi-tenant cloud grids using enterprise XDR frameworks.
+                    </p>
+                </div>
+                <div class="intro-card quick-matrix">
+                    <h3>Headhunter Quick Matrix</h3>
+                    <div class="matrix-item"><span class="matrix-label">Role:</span><span class="matrix-value">Regular Engineer</span></div>
+                    <div class="matrix-item"><span class="matrix-label">Location:</span><span class="matrix-value">Cavite / Manila, PH</span></div>
+                    <div class="matrix-item"><span class="matrix-label">Cloud Focus:</span><span class="matrix-value">MIaaS / VMware</span></div>
+                    <div class="matrix-item"><span class="matrix-label">SecOps:</span><span class="matrix-value">Sophos / Stellar Cyber</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: RESUME VIEW (WITH DOWNLOAD ACTION) ================= -->
+        <div id="page-resume" class="portfolio-page">
+            <div class="resume-actions">
+                <a href="quilangva-resume-2026.pdf" download class="btn-download">
+                    Download ATS PDF Document (.pdf)
+                </a>
+            </div>
+            
+            <div class="resume-wrapper">
+                <h2 style="margin-bottom: 20px;">Professional Resume</h2>
+                
+                <div class="resume-section">
+                    <h3>Work History</h3>
+                    
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span>Junior Cloud Engineer / SOC Analyst (Regular)</span>
+                            <span>Nov 2025 – Present</span>
+                        </div>
+                        <div class="resume-item-company">Macrologic Diversified Technologies Inc.</div>
+                        <ul class="resume-ul">
+                            <li class="resume-li"><strong>Cloud Architecture &amp; Pre-Sales:</strong> Partner with Solutions Architects and Senior Technical Engineers to scope, design, and implement Macrologic Infrastructure as a Service (MIaaS) cloud solutions, leveraging proprietary IaaS cloud infrastructure.</li>
+                            <li class="resume-li"><strong>Network &amp; Endpoint Security:</strong> Configure, monitor, and maintain Sophos Firewall rules and Sophos Endpoint security protection policies across client environments to protect system integrity and block edge vulnerabilities.</li>
+                            <li class="resume-li"><strong>Technical Consulting &amp; Client Engagement:</strong> Deliver technical pre-sales presentations featuring detailed architectural diagrams directly to enterprise clients, establishing strong working relationships and clarifying proprietary IaaS cloud capabilities.</li>
+                            <li class="resume-li"><strong>Security Operations (SOC):</strong> Monitor, analyze, and triage security alerts leveraging the Stellar Cyber XDR platform; utilize the MITRE ATT&CK framework and open-source threat intelligence tools to evaluate alert severity, domain reputation, and indicators of compromise (IoCs).</li>
+                            <li class="resume-li"><strong>Infrastructure &amp; Network Monitoring:</strong> Manage 24/7/365 data center infrastructure and network performance monitoring on an on-call rotation to isolate bottlenecks, mitigate errors, and optimize client productivity.</li>
+                            <li class="resume-li"><strong>Incident Response &amp; Diagnostics:</strong> Manage the end-to-end incident lifecycle using Motodata Service Desk (ITSM); handle customer case tickets to execute remote or onsite network-related diagnosis, advanced troubleshooting, and detailed Root Cause Analysis (RCA).</li>
+                            <li class="resume-li"><strong>Vendor Management &amp; Procurement:</strong> Interface with external technology vendors to verify technical specifications and secure up-to-date pricing to build highly accurate Bills of Materials (BOM).</li>
+                            <li class="resume-li"><strong>Vulnerability &amp; Lifecycle Management:</strong> Assist infrastructure teams in staging and installing critical security patches to remediate vulnerabilities across active MIaaS (IaaS) systems.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span>Cloud Intern</span>
+                            <span>Apr 2025 – Jul 2025</span>
+                        </div>
+                        <div class="resume-item-company">Macrologic Diversified Technologies Inc.</div>
+                        <ul class="resume-ul">
+                            <li class="resume-li">Monitored live security alerts utilizing Stellar Cyber XDR and documented baseline escalation protocols.</li>
+                            <li class="resume-li">Supported core IT and cloud infrastructure teams in technical research, hardware troubleshooting, and daily SOC operations.</li>
+                        </ul>
+                    </div>
+
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span>IT Intern</span>
+                            <span>Nov 2024 – Mar 2025</span>
+                        </div>
+                        <div class="resume-item-company">Innovative Thinker Software Solutions Corp.</div>
+                        <ul class="resume-ul">
+                            <li class="resume-li">Completed 400 hours of intensive practical training spanning physical hardware troubleshooting, tech support, quality assurance (QA) functional/non-functional testing, and core software development support.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Technical Inventory Matrix</h3>
+                    <div class="skills-container-resume">
+                        <div class="skills-row-resume">
+                            <div class="skills-label-resume">Cloud &amp; Infrastructure</div>
+                            <div class="pills-wrapper-resume">
+                                <div class="skill-pill-resume">MIaaS (Macrologic Cloud)</div>
+                                <div class="skill-pill-resume">IaaS Engineering</div>
+                                <div class="skill-pill-resume">VMware Cloud Foundation</div>
+                                <div class="skill-pill-resume">Disaster Recovery (BaaS/DRaaS)</div>
+                                <div class="skill-pill-resume">Data Center Monitoring</div>
+                                <div class="skill-pill-resume">Network Diagnostics</div>
+                            </div>
+                        </div>
+                        <div class="skills-row-resume">
+                            <div class="skills-label-resume">Security Operations (SecOps)</div>
+                            <div class="pills-wrapper-resume">
+                                <div class="skill-pill-resume">Stellar Cyber XDR</div>
+                                <div class="skill-pill-resume">Sophos Firewall Config</div>
+                                <div class="skill-pill-resume">Sophos Endpoint Protection</div>
+                                <div class="skill-pill-resume">MITRE ATT&CK Framework</div>
+                                <div class="skill-pill-resume">Threat Intelligence &amp; Reputation</div>
+                                <div class="skill-pill-resume">IoC Triage &amp; Analysis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>Education</h3>
+                    <div class="resume-item">
+                        <div class="resume-item-header">
+                            <span>NU Dasmariñas &ndash; Bachelor of Science in Information Technology</span>
+                            <span>Graduated July 2025</span>
+                        </div>
+                        <ul class="resume-ul">
+                            <li class="resume-li">Specialization in Mobile and Web Development &bull; <strong>Graduated Cum Laude</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: EXPERIENCE SHOWCASE & PROJECTS ================= -->
+        <div id="page-projects" class="portfolio-page">
+            <h2>Experience Showcase &amp; Project Track</h2>
+            <div class="project-large-grid">
+                
+                <!-- CO-DEVELOPED SOFTWARE PROJECT (WellNest) -->
+                <div class="project-detailed-card">
+                    <div class="project-banner-placeholder">[ CO-DEVELOPED SOFTWARE PROJECT ]</div>
+                    <div class="project-body">
+                        <h3>WellNest System</h3>
+                        <p>A full-stack mental health website and mobile application developed together with my academic group for the NU Guidance Office during my BSIT degree. Responsible for helping implement structural layouts, database integration, and baseline QA lifecycles.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Dart / Flutter</span>
+                            <span class="tech-tag">MVC Architecture</span>
+                            <span class="tech-tag">Group Collaboration</span>
+                        </div>
+                        <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="btn-action">Audit Code Repository &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- PROFESSIONAL ENVIRONMENT EXPERIENCES -->
+                <div class="project-detailed-card" style="border-left: 4px solid var(--primary);">
+                    <div class="project-banner-placeholder lab-node" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: var(--primary);">
+                        [ IT TICKETING &amp; ITSM EXPERIENCE ]
+                    </div>
+                    <div class="project-body">
+                        <h3>Motodata Ticketing Platform Expertise</h3>
+                        <p>Possess direct operational familiarity and hands-on experience using the Motodata Service Desk platform at Macrologic. Proficient in resolving inbound customer case logs, documenting technical fixes, and navigating incident lifecycle milestones.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Motodata Service Desk</span>
+                            <span class="tech-tag">Incident Tracking</span>
+                            <span class="tech-tag">Troubleshooting Logs</span>
+                        </div>
+                        <a href="#" class="btn-action" style="background-color: transparent; border: 1px solid var(--primary); color: var(--primary);">Review ITSM Competency &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="project-detailed-card" style="border-left: 4px solid #70e000;">
+                    <div class="project-banner-placeholder secops-node" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #70e000;">
+                        [ LIVE PLATFORM SECURITY ANALYSIS ]
+                    </div>
+                    <div class="project-body">
+                        <h3>Stellar Cyber XDR Platform Utilization</h3>
+                        <p>Actively leverage the Stellar Cyber XDR engine within the Macrologic SOC ecosystem to execute professional security monitoring and alert triangulation. Skilled at tracking threats, evaluating domain reputation, and correlating alerts with the MITRE ATT&amp;CK framework.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Stellar Cyber XDR</span>
+                            <span class="tech-tag">MITRE ATT&CK Mapping</span>
+                            <span class="tech-tag">SOC Monitoring</span>
+                        </div>
+                        <a href="#" class="btn-action" style="background-color: transparent; border: 1px solid #70e000; color: #70e000;">Verify Security Workflows &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="project-detailed-card" style="border-left: 4px solid #ffb703;">
+                    <div class="project-banner-placeholder diagram-node" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffb703;">
+                        [ ENTERPRISE CONSULTING VISUALS ]
+                    </div>
+                    <div class="project-body">
+                        <h3>Multi-Tenant IaaS Infrastructure Blueprint</h3>
+                        <p>Utilize and present comprehensive architecture diagrams directly during enterprise pre-sales engagements with corporate clients. Leveraged to visually explain routing layouts, cloud resource components, and proprietary Macrologic Infrastructure as a Service (MIaaS) network setups.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Architectural Diagramming</span>
+                            <span class="tech-tag">Pre-Sales Consulting</span>
+                            <span class="tech-tag">Client Presentations</span>
+                        </div>
+                        <a href="#" class="btn-action" style="background-color: transparent; border: 1px solid #ffb703; color: #ffb703;">Review Consulting Layouts &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= PAGE 4: CREDENTIALS WITH IMAGE VERIFICATIONS ================= -->
+        <div id="page-certs" class="portfolio-page">
+            <h2>Verified Technical Credentials</h2>
+            <div class="badge-grid">
+                <div class="badge-card">
+                    <div class="badge-img-container">
+                        <img src="https://images.credly.com/images/da8d867c-9b16-43d9-93e5-d7e7e8343e06/VMware_CloudFoundation_Expert.png" alt="VMware Expert Badge" onerror="this.style.display='none'; this.parentNode.innerText='[ VMware Expert Badge.png ]'">
+                    </div>
+                    <h3>Certified Expert</h3>
+                    <div class="badge-issuer">VMware Cloud Foundation</div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-img-container">
+                        <img src="https://images.credly.com/images/da8d867c-9b16-43d9-93e5-d7e7e8343e06/VMware_CloudFoundation_Expert.png" alt="VMware Proven Badge" onerror="this.style.display='none'; this.parentNode.innerText='[ VMware Proven Badge.png ]'">
+                    </div>
+                    <h3>Proven Professional</h3>
+                    <div class="badge-issuer">VMware Cloud Foundation</div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-img-container">
+                        <span>[ Stellar SOC Badge.png ]</span>
+                    </div>
+                    <h3>SOC Analyst Associate</h3>
+                    <div class="badge-issuer">Stellar Cyber Platform</div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-img-container">
+                        <span>[ Stellar Admin Badge.png ]</span>
+                    </div>
+                    <h3>Admin Associate</h3>
+                    <div class="badge-issuer">Stellar Cyber Platform</div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-img-container">
+                        <span>[ Stellar Essentials Badge.png ]</span>
+                    </div>
+                    <h3>Essentials Associate</h3>
+                    <div class="badge-issuer">Stellar Cyber Platform</div>
+                </div>
+
+                <div class="badge-card">
+                    <div class="badge-img-container">
+                        <span>[ Certiport Cybersecurity.png ]</span>
+                    </div>
+                    <h3>ITS Cybersecurity</h3>
+                    <div class="badge-issuer">Certiport Verification</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Vernon Jhon A. Quilang. Maintained natively under GitHub Developer Protocols.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Navigation controller -->
+    <script>
+        function switchPage(pageId) {
+            const pages = document.querySelectorAll('.portfolio-page');
+            pages.forEach(p => p.classList.remove('active-page'));
+            
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(l => l.classList.remove('active'));
+            
+            document.getElementById('page-' + pageId).classList.add('active-page');
+            const targetNav = document.getElementById('nav-' + pageId);
+            if(targetNav) targetNav.classList.add('active');
+            
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
